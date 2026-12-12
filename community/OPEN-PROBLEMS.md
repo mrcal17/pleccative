@@ -21,8 +21,8 @@ Claim one on the server or in an issue so two people don't duplicate work.
 6. **Middle-colour bracket rule** (Lean). Formalise how bracketing changes a three-term sum.
 7. ~~**Negation never undoes itself** (Lean).~~ Done: `Axial.no_involutive_negation` (`community/identities.typ` §5).
 8. **Maps that respect ◎** (Lean, then open). They are 0, x ↦ c × x and x ↦ c × mirror(x) (proved for rational sizes,
-   and for real sizes with continuity; `identities.typ` §7). Without continuity, are there wild ones? Which maps
-   respect the flat sum?
+   and, without continuity, for real sizes: `paper/triaxial.typ`, Proposition "Maps preserving combination"; no wild
+   ones). Still open: a Lean proof, and which maps respect the flat sum?
 9. **Anticombination on sets** (open). With A ◎ B = {a ◎ b}, what laws does ⊖ satisfy? Compare hyperfields.
 10. **The one-dimensional results** (Lean). The ± line plus a pleccative ray: the earlier, different model.
 

@@ -339,7 +339,7 @@ In words: the brackets do not matter exactly when the middle term outweighs the 
   Only Case 1 gives $L = R$, which proves the criterion.
 ]
 
-The two bracketings are never far apart. It was found numerically with the Onze-Hong method @ellie that $d(L, R) = 2 max(0, min(A, B, C, A + C - B))$, and @thm-gap below gives the corresponding exact statement for the flat sum.
+The two bracketings are never far apart. With the Onze-Hong method @ellie it was found numerically that $d(L, R) = 2 max(0, min(A, B, C, A + C - B))$, and the cases of the proof above confirm it: the distance is $0$ in Case 1, $2(A + C - B)$ in Case 2, and $2B$, $2A$, $2C$ in Cases 3, 4, 5, and in each case this is the smallest of $2A$, $2B$, $2C$, $2(A + C - B)$. @thm-gap below gives the corresponding statement for the flat sum.
 
 == The flat sum <flat>
 
@@ -451,7 +451,7 @@ This section answers three questions that come up whenever separation is used: w
   a se b = cases(
     {a} & "if" b = 0,
     "the two opposites of" b & "if" a = 0 eq.not b,
-    {(sg_a, m_a + m_b)} & "if" a eq.not 0 "and" sg_a eq.not sg_b,
+    {(sg_a, m_a + m_b)} & "if" a, b eq.not 0 "and" sg_a eq.not sg_b,
     {(sg_a, m_a - m_b)} & "if" sg_a = sg_b "and" m_a > m_b,
     {0} & "if" a = b eq.not 0,
     "the two opposites of" (sg_b, m_b - m_a) & "if" sg_a = sg_b "and" m_a < m_b.
@@ -766,7 +766,26 @@ Diffusion does not distribute on the left: $+1 fi (+1 cm +1) = +1 slash 2$, wher
 
 == Uniqueness and symmetry
 
-Was fusion the only possible choice? It has been argued with the Onze-Hong method @ellie that every map $T -> T$ preserving combination is either the zero map or of the form $(sg, m) |-> (pi(sg), c m)$ for a constant $c > 0$ and a permutation $pi$ of the signs. Granting this, fusion by a fixed nonzero number permutes the signs, by distributivity; if the multiplication is associative, these permutations form a group acting simply transitively on three signs, which must be the cyclic group of order $3$, that is, addition in $ZZ_3$. So every associative multiplication that distributes over combination and is not identically zero would be fusion, up to the choice of the identity sign and a rescaling. We have not checked a complete proof of the first claim, which is not formalised, and we do not use it below.
+Was fusion the only possible choice? The first step is to find the maps that preserve combination. With the Onze-Hong method @ellie they were found for rational magnitudes, and for real magnitudes under the assumption of continuity. The proof below needs no continuity.
+
+#proposition(name: [Maps preserving combination])[Let $f : T -> T$ satisfy $f(x cm y) = f(x) cm f(y)$ for all $x, y in T$. Then either $f$ is the zero map, or there are a permutation $pi$ of the signs and a constant $c > 0$ such that $f(0) = 0$ and $f(sg, m) = (pi(sg), c m)$ for every nonzero $(sg, m)$.] <prop-endo>
+
+#proof[
+  + $f(0) = f(0 cm 0) = f(0) cm f(0)$. For $y eq.not 0$, $y cm y = (sg_y, 2 m_y) eq.not y$, so $f(0) = 0$.
+  + Two nonzero numbers combine to $0$ exactly when they lie on different rays and have equal magnitudes (@def-cm). Let $sg$ be a sign and $tau_1$, $tau_2$ the other two. For $a > b > 0$ we have $(sg, a) cm (tau_i, b) = (sg, a - b)$ for $i = 1, 2$, and $(tau_1, b) cm (tau_2, b) = 0$. Hence
+    $
+    f(sg, a - b) = f(sg, a) cm f(tau_1, b) = f(sg, a) cm f(tau_2, b), quad f(tau_1, b) cm f(tau_2, b) = 0. quad (*)
+    $
+  + Suppose that $f(sg, a) = 0$ for some sign $sg$ and some $a > 0$. For $0 < b < a$, $(*)$ gives $f(tau_1, b) = f(tau_2, b) = y$ with $y cm y = 0$, so $y = 0$ by step 1, and then $f(sg, a - b) = 0$. So $f$ vanishes at every number of magnitude less than $a$. Since $x cm x$ has twice the magnitude of $x$ and $f(x cm x) = f(x) cm f(x)$, $f$ vanishes everywhere.
+  + Otherwise $f(x) eq.not 0$ for every $x eq.not 0$. Let $a > b > 0$, $x = f(sg, a)$, $y_i = f(tau_i, b)$. By $(*)$, $y_1$ and $y_2$ lie on different rays and have a common magnitude $h > 0$. If $x$ lay on the ray of $y_1$, then $x cm y_1$ would have magnitude $m_x + h$ and $x cm y_2$ magnitude $abs(m_x - h) < m_x + h$, contradicting $(*)$; the same holds for $y_2$. So $x$ lies on the third ray, and $x cm y_1$, $x cm y_2$ both have magnitude $abs(m_x - h)$. If $m_x < h$ they lie on the different rays of $y_1$ and $y_2$, and if $m_x = h$ they are $0$; both contradict $(*)$, since $f(sg, a - b) eq.not 0$. So $m_x > h$, and $f(sg, a - b) = (sg_x, m_x - h)$.
+  + By step 4, $f(sg, s)$ and $f(sg, t)$ lie on the same ray whenever $0 < s < t$; call its sign $pi(sg)$. Step 4 also shows that $pi(tau_1)$, $pi(tau_2)$ and $pi(sg)$ are distinct, so $pi$ is a permutation.
+  + Let $h_sg (m)$ be the magnitude of $f(sg, m)$. By $(*)$, $h_(tau_1) = h_(tau_2)$, and any two signs are the $tau_1$, $tau_2$ of the third, so all three functions are one function $h$. Step 4 reads $h(a - b) = h(a) - h(b)$, that is, $h(s + t) = h(s) + h(t)$ for all $s, t > 0$.
+  + Since $h > 0$ and $h$ is additive, $h$ is increasing. An increasing additive function on the positive reals is $h(m) = c m$ with $c = h(1) > 0$.
+]
+
+The proof works for any number of rays from three on. On the real line it fails at step 4, which uses two different opposites of the same number: additive maps of $RR$ need not be linear without continuity.
+
+Now let $times$ be a multiplication on $T$ that distributes over combination and is not identically zero. By @prop-endo, multiplication by a fixed number is zero or permutes the signs and rescales. If the multiplication is moreover associative, these permutations form a group acting simply transitively on three signs, which must be the cyclic group of order $3$, that is, addition in $ZZ_3$. So such a multiplication is fusion, up to the choice of the identity sign and a rescaling. We have written out only the first step in full, and neither step is formalised.
 
 The symmetries of the structure, by contrast, can be determined completely. An _automorphism_ of $(T, cm, fu)$ is a bijection $f : T -> T$ with $f(x cm y) = f(x) cm f(y)$ and $f(x fu y) = f(x) fu f(y)$ for all $x, y in T$.
 
@@ -1253,7 +1272,7 @@ So any statement about combination and fusion that is true of $eta$, and otherwi
 $
 hat(ZZ)_3^times = {plus.minus 1} times (1 + 3 hat(ZZ)_3).
 $
-The factor ${plus.minus 1}$ is the mirror, extended to every level as $sg |-> -sg$. The factor $1 + 3 hat(ZZ)_3$ consists of the symmetries with $u equiv 1$ modulo $3$, which are invisible on the original rays; the symmetry of @cor-eta is one of them. Concretely, $u = 1 + 3 k$ acts by fusing each number with a power of its own unit: $a |-> a fu (sg_a, 1)^(3 k)$. As a group, $1 + 3 hat(ZZ)_3$ is isomorphic to $hat(ZZ)_3$ itself, and it is the Galois group of the union of the fields $QQ(zeta_(3^n))$ over $QQ(omega)$, the _cyclotomic $hat(ZZ)_3$-extension_ with which Iwasawa theory begins @washington. It is the same $hat(ZZ)_3$ that appears in the facts above, where the endomorphisms of $ZZ(3^infinity)$ are the multiplications by $3$-adic integers. Every such endomorphism respects fusion, and @thm-hedgehog-aut says that the ones that also respect combination are exactly the invertible ones. Cubing, for instance, is an endomorphism of fusion but not a symmetry.
+The factor ${plus.minus 1}$ is the mirror, extended to every level as $sg |-> -sg$. The factor $1 + 3 hat(ZZ)_3$ consists of the symmetries with $u equiv 1$ modulo $3$, which are invisible on the original rays; the symmetry of @cor-eta is one of them. Concretely, $u = 1 + 3 k$ acts by fusing each nonzero number with a power of its own unit, $a |-> a fu (sg_a, 1)^(3 k)$, and fixes $0$. At level $n$ the power $(sg_a, 1)^(3 k)$ depends only on $k$ modulo $3^(n - 1)$, so it is defined for every $3$-adic integer $k$. As a group, $1 + 3 hat(ZZ)_3$ is isomorphic to $hat(ZZ)_3$ itself, and it is the Galois group of the union of the fields $QQ(zeta_(3^n))$ over $QQ(omega)$, the _cyclotomic $hat(ZZ)_3$-extension_ with which Iwasawa theory begins @washington. It is the same $hat(ZZ)_3$ that appears in the facts above, where the endomorphisms of $ZZ(3^infinity)$ are the multiplications by $3$-adic integers. Every such endomorphism respects fusion, and @thm-hedgehog-aut says that the ones that also respect combination are exactly the invertible ones. Cubing, for instance, is an endomorphism of fusion but not a symmetry.
 
 *The action of the Galois group.* So far the symmetries of the signs and the Galois groups have been shown to be isomorphic groups. More is true: the Galois groups act on the signs, and this action produces all the symmetries of every level at once. An automorphism $g$ of the field $overline(QQ)$ of algebraic numbers sends every $3$-power root of unity $zeta$ to a power $zeta^(chi(g))$, the same power for all of them, where $chi(g)$ is a $3$-adic unit, the _cyclotomic character_ of $g$ @washington. It records how $g$ turns the roots of unity. Identify the sign $k$ at level $n$ with $zeta_(3^n)^k$. Then $g$ acts on the signs of every level by $a |-> a^((chi(g), 1))$, which is one of the symmetries of @thm-hedgehog-aut. Conversely, every symmetry of every level arises from some $g$, because the cyclotomic polynomials are irreducible. In the language of number theory, the tower of signs with its symmetries is the Galois module $mu_(3^infinity)$ of $3$-power roots of unity. In particular, prime numbers act on the signs, as we now explain.
 
@@ -1442,7 +1461,7 @@ For any other second starting value on the ray of $-$ the balance tips: below $1
   caption: [The recursion $x_(n + 2) = x_(n + 1) cm x_n$ from $x_0 = +1$. Only $x_1 = -1 slash phi$ keeps both rays in play, with the terms shrinking to $0$.],
 ) <fig-seeds>
 
-#remark(name: [Binet's formula])[Let $psi_n$ be the balanced sequence of @thm-balanced. Then $phi^n se psi_n = sqrt(5) F_n$ for every $n >= 1$ and either choice of $psi_1$, where $F_n$ is the $n$-th Fibonacci number. #lean("binet_axes") For even $n$, $psi_n$ lies on the ray of $+$ and the separation subtracts; for odd $n$ it lies on another ray and the separation adds, which reproduces the alternating sign of the real formula. Over the reals $psi_n = psi^n$, because $(-1)^2 = +1$; on the tripod the powers of $-1 slash phi$ visit all three rays, since $-1 fu -1 = |1$, so $psi_n$ is not a power. The two-step alternation of Binet's formula has no fusion power behind it, which suggests that the natural triaxial analogue should be built from cubes. We turn to it now.]
+#remark(name: [Binet's formula])[Write $psi_n$ for the terms $x_n$ of the balanced sequence of @thm-balanced. Then $+phi^n se psi_n = {+(sqrt(5) F_n)}$ for every $n >= 1$ and either choice of $psi_1$, where $F_n$ is the $n$-th Fibonacci number. #lean("binet_axes") For even $n$, $psi_n$ lies on the ray of $+$ and the separation subtracts; for odd $n$ it lies on another ray and the separation adds, which reproduces the alternating sign of the real formula. Over the reals $psi_n = psi^n$, because $(-1)^2 = +1$; on the tripod the powers of $-1 slash phi$ visit all three rays, since $-1 fu -1 = |1$, so $psi_n$ is not a power. The two-step alternation of Binet's formula has no fusion power behind it, which suggests that the natural triaxial analogue should be built from cubes. We turn to it now.]
 
 == The plastic number
 
@@ -1910,14 +1929,18 @@ On the ray of $+$ every term is positive and $E(+r) = +e^r$. On the other rays t
 
 #figure(
   plot((
-    (r => Fk(0, r) * 1.5 * calc.exp(r / 2) - calc.exp(r) * 0.5 * calc.exp(r / 2), COL.at(0)),
-    (r => Fk(1, r) * 1.5 * calc.exp(r / 2) - calc.exp(r) * 0.5 * calc.exp(r / 2), COL.at(2)),
-    (r => Fk(2, r) * 1.5 * calc.exp(r / 2) - calc.exp(r) * 0.5 * calc.exp(r / 2), COL.at(1)),
+    (r => calc.cos(calc.sqrt(3) * r / 2 - 2 * calc.pi * 0 / 3), COL.at(0)),
+    (r => calc.cos(calc.sqrt(3) * r / 2 - 2 * calc.pi * 1 / 3), COL.at(2)),
+    (r => calc.cos(calc.sqrt(3) * r / 2 - 2 * calc.pi * 2 / 3), COL.at(1)),
   ), 0, 8, -1.2, 1.2, w: 360, h: 130),
   caption: [The three ray totals of $E(|r)$, after removing the common part $e^r slash 3$ and rescaling by $3 e^(r slash 2) slash 2$: the curves $cos(theta - 2 pi k slash 3)$ for the rays of $+$ (red), $|$ (green) and $-$ (blue). The flat sum is the lead of the top curve over the middle one, and it vanishes where the top two cross.],
 )
 
-Off the ray of $+$, the magnitude of $E(z)$ never exceeds $e^(-2 pi slash (3 sqrt(3))) approx 0.298436$, attained at $r = 4 pi slash (3 sqrt(3))$ on the ray of $|$ (computed; this is the bound of @thm-wave at $theta = 2 pi slash 3$). In particular $E$ never takes the values $-1$ or $|1$, and it has no inverse on the whole tripod. This does not contradict @thm-no-hom, because $E(x cm y) eq.not E(x) fu E(y)$ in general. In the planar system, $E$ is the planar exponential followed by a projection onto the tripod (`planar.typ`).
+Whenever the value $E(z)$ lies off the ray of $+$, its magnitude is at most $e^(-2 pi slash (3 sqrt(3))) approx 0.298436$, and this bound is attained at $z = |r$ with $r = 4 pi slash (3 sqrt(3))$. (The condition is on the value: $E(|r)$ lies on the ray of $+$ for small $r > 0$, with magnitude close to $1$.) Indeed, $E(+r) = +e^r$, and $E(-r) = overline(E(|r))$, since the terms of the series for $-r$ are the mirror images of those for $|r$; so it suffices to consider $E(|r)$. By @thm-wave, $E(|r)$ lies off the ray of $+$ only when $theta > pi slash 3$. For $theta >= 2 pi slash 3$ its magnitude is at most $e^(-r slash 2) <= e^(-2 pi slash (3 sqrt(3)))$. For $pi slash 3 < theta < 2 pi slash 3$ it lies on the ray of $|$, the middle value is $u_0 = cos theta$, and the magnitude is
+$
+2/3 e^(-r slash 2) (cos(theta - 2 pi slash 3) - cos theta) = 2/sqrt(3) e^(-theta slash sqrt(3)) sin(theta - pi slash 3),
+$
+whose derivative with respect to $theta$ is $4/3 e^(-theta slash sqrt(3)) cos(theta - pi slash 6) > 0$ on this interval. So the magnitude increases up to $theta = 2 pi slash 3$, where it equals $e^(-2 pi slash (3 sqrt(3)))$. In particular $E$ never takes the values $-1$ or $|1$, and it has no inverse on the whole tripod. This does not contradict @thm-no-hom, because $E(x cm y) eq.not E(x) fu E(y)$ in general. In the planar system, $E$ is the planar exponential followed by a projection onto the tripod (`planar.typ`).
 
 #remark(name: [the limit definition])[On the real line, $e^x$ is also the limit of $(1 + x slash n)^n$, and the limit agrees with the series. Bivec2860 took this limit on the tripod, with combination for the sum and fusion for the power. Each factor $+1 cm z slash n$ involves a single combination, and the power is a fusion power, so no question of brackets arises. For $z = (sg, r)$ and $n > r$ the factor is $+(1 + r slash n)$ if $sg = +$ and $+(1 - r slash n)$ otherwise, so in the hedgehog metric the limit is $+e^r$ on the ray of $+$ and $+e^(-r)$ on the other two rays. As @thm-no-hom requires, this map does not turn combination into fusion: it sends $-1 cm |1 = 0$ to $+1$, but the images of $-1$ and $|1$ fuse to $+e^(-2)$. Unlike on the real line, the limit and the series define different functions on the tripod. At the first zero $r_0 approx 1.2092$ of @thm-wave the series gives $E(|r_0) = 0$, while the limit gives $+e^(-r_0) approx +0.298$.]
 
@@ -1967,8 +1990,8 @@ Adding the power table $P$ to itself $k$ times gives the sign of $(a^n)^k = a^(k
 #align(center, grid(columns: 3, column-gutter: 1.2em,
   ..range(1, 4).map(k => labelled[#if k == 1 [$P$: sign of $a^n$] else [$#k P$]][#table(
     columns: (19pt,) * 4, rows: (19pt,) * 4, align: center + horizon, inset: 1pt,
-    [], ..range(3).map(n => [$#n$]),
-    ..range(3).map(sa => ([#signs.at(sa)],) + range(3).map(n => signcell(mod3(k * n * sa)))).flatten(),
+    [], ..range(3).map(sa => [#signs.at(sa)]),
+    ..range(3).map(n => ([$#n$],) + range(3).map(sa => signcell(mod3(k * n * sa)))).flatten(),
   )]),
 ))
 

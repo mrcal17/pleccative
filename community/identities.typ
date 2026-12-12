@@ -145,13 +145,13 @@ The first row is the root of everything in §4: you cannot cancel. $a ra x = a r
 
 Multiplying by a fixed $c$ respects $ra$ (`mul_oplus`), and so does mirror (`mirror_oplus`). These are all of them:
 
-#thm(title: "the maps that respect combination")[If $f$ respects $ra$ on the axes with rational sizes, then $f = 0$, or $f(x) = c rm x$, or $f(x) = c rm "mirror"(x)$, where $c = f(+1)$. With real sizes the same holds if $f$ is continuous #check("I10").]
+#thm(title: "the maps that respect combination")[If $f$ respects $ra$ on the axes with rational sizes, then $f = 0$, or $f(x) = c rm x$, or $f(x) = c rm "mirror"(x)$, where $c = f(+1)$. With real sizes the same holds, with no further condition on $f$ #check("I10").]
 #pf[
 + $f(0) = f(0 ra 0) = f(0) ra f(0) = 2 f(0)$, so $f(0) = 0$.
 + On one ray: $f(+(n t)) = f(+((n-1) t)) ra f(+t)$, and a number combined with itself stays on its ray, so by induction $f(+(n t)) = n f(+t)$. Taking $t = 1 slash q$ gives $f(+t) = t f(+1)$ for every rational $t > 0$. The same holds on the other rays.
 + $f(+1) ra f(|1) = f(+1 ra |1) = f(0) = 0$, and likewise for the other two pairs. So the three values $f(+1), f(|1), f(-1)$ cancel in pairs: either all are $0$ (then $f = 0$), or they have one size $k$ and lie on three different rays.
 + So $f$ permutes the rays and scales by $k$. A permutation of three rays is a turn, or a turn after a mirror, so $f$ agrees with $c rm x$ or $c rm "mirror"(x)$ on all three rays, and by step 2 everywhere.
-For real sizes, step 2 needs continuity, exactly as for $f(x + y) = f(x) + f(y)$ on the number line.
+For real sizes, step 2 alone would need continuity, as for $f(x + y) = f(x) + f(y)$ on the number line. It is not needed: two different opposites of the same number force $f$ to keep the order of sizes, so $f$ is increasing on each ray and hence linear (`paper/triaxial.typ`, Proposition "Maps preserving combination").
 ]
 
 #thm(title: "the symmetries of the axial system")[The maps that respect both $ra$ and $rm$ (and are not $0$) are the identity and mirror #check("I11").]

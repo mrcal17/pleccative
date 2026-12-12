@@ -196,7 +196,7 @@ The constants used in _Triaxial arithmetic_ and in this supplement, with their O
   [threshold $a_* = 2 slash (3 sqrt(3))$ for $x^3 = x cm c$], [$0.3849001795$], [not checked],
   [$a$ with $a^3 + 2 a - 1 = 0$ (the $2$-cycle of @prop-golden-minus)], [$0.4533976515$], [not checked],
   [first zero of $E(|r)$, $2 pi slash (3 sqrt(3))$], [$1.2091995762$], [A248897],
-  [largest magnitude of $E$ off the ray of $+$, $e^(-2 pi slash (3 sqrt(3)))$], [$0.2984360592$], [not found],
+  [largest magnitude of a value of $E$ off the ray of $+$, $e^(-2 pi slash (3 sqrt(3)))$], [$0.2984360592$], [not found],
   [roots of $k^N = 1 - k$ for $N = 4, 5$], [$0.7244919590, 0.7548776662$], [A356032, A075778],
   [root of $k^(6) = 1 - k$], [$0.7780895987$], [not found],
   [root of $k^(7) = 1 - k$], [$0.7965443541$], [not found],
