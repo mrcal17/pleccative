@@ -1,14 +1,14 @@
 /-
-# An analysis of triaxial arithmetic: the Lean certificate
+# Triaxial arithmetic: the Lean certificate
 
-This file checks the mathematics of `otoors.typ` (Otoor's "An analysis of triaxial arithmetic", with the
-community's review notes), result by result. The two are kept in step:
+This file checks the mathematics of `paper/triaxial.typ` (which grew from Otoor's "An analysis of triaxial
+arithmetic") and the results of `paper/planar.typ` marked with a dagger, result by result. They are kept in step:
 
 * every theorem here is cited in the document by name (or is a helper used by a cited proof here), and
 * every name the document cites is here.
 
 `python tools/triaxial_cert.py` checks both, asks Lean which axioms each result rests on, and writes the map
-`lean/Triaxial.md` and the certificate `lean/Triaxial.cert.json` that the document prints at the end.
+`lean/Triaxial.md` and the certificate `paper/cert/Triaxial.cert.json` that the document prints at the end.
 
 Self-contained: imports only Mathlib. Names follow the document's Typst macros:
 
@@ -130,6 +130,11 @@ theorem cm_not_assoc :
   have h21 : (2 : Sign) ≠ 1 := by decide
   constructor <;> simp [cm, pOne, bOne, mOne, h02, h21]
 
+/-- Brackets don't matter when one of the three numbers is `0`. -/
+theorem cm_assoc_of_zero {a b c : ANum} (h : a = zero ∨ b = zero ∨ c = zero) :
+    cm (cm a b) c = cm a (cm b c) := by
+  rcases h with rfl | rfl | rfl <;> simp
+
 /-- When two nonzero numbers combine to `0`: different signs, equal sizes. -/
 theorem cm_mk_mk_eq_zero {t u : Sign} {n k : ℝ} {hn : 0 < n} {hk : 0 < k} :
     cm (mk t n hn) (mk u k hk) = zero ↔ t ≠ u ∧ n = k := by
@@ -165,7 +170,7 @@ theorem sign_add_one_ne_add_two (t : Sign) : t + 1 ≠ t + 2 := by revert t; dec
 theorem se_zero_right (a : ANum) : se a zero = {a} := by
   ext x; simp [se]
 
-/-- Separation, **`a = 0`, `b ≠ 0`** (the case missing from the Typst): the two *opposites* of `b`, the
+/-- Separation, **`a = 0`, `b ≠ 0`** (a case the original document left out): the two *opposites* of `b`, the
 numbers of the same size on the two other rays. -/
 theorem se_zero_left {t : Sign} {n : ℝ} (hn : 0 < n) :
     se zero (mk t n hn) = {mk (t + 1) n hn, mk (t + 2) n hn} := by
@@ -271,6 +276,32 @@ theorem se_ncard_le_two (a b : ANum) : (se a b).ncard ≤ 2 := by
         · simp [se_self]
         · rw [se_same_lt s hm hn h]; exact (Set.ncard_insert_le _ _).trans (by simp)
       · simp [se_diff hm hn hst]
+
+/-- **Separation undoes combination up to a choice**: `a ∈ (a ⊕ b) ⊖ b`. -/
+theorem mem_se_cm (a b : ANum) : a ∈ se (cm a b) b := by
+  rw [mem_se, cm_comm]
+
+/-- **Two answers**: if `a ⊖ b` has two elements, then `b ≠ 0` and they are the numbers of one size on the two
+rays other than the ray of `b`. -/
+theorem se_ncard_two {a b : ANum} (h : (se a b).ncard = 2) :
+    ∃ t n hn k hk, b = mk t n hn ∧ se a b = {mk (t + 1) k hk, mk (t + 2) k hk} := by
+  cases b with
+  | zero => simp [se_zero_right] at h
+  | mk t n hn =>
+    cases a with
+    | zero => exact ⟨t, n, hn, n, hn, rfl, se_zero_left hn⟩
+    | mk s m hm =>
+      by_cases hst : s = t
+      · subst hst
+        rcases lt_trichotomy n m with h' | rfl | h'
+        · simp [se_same_gt s hm hn h'] at h
+        · simp [se_self] at h
+        · exact ⟨s, n, hn, n - m, sub_pos.mpr h', rfl, se_same_lt s hm hn h'⟩
+      · simp [se_diff hm hn hst] at h
+
+/-- The reflection of the tripod that fixes the ray of `t`, `σ ↦ 2t − σ`, exchanges the two other rays. -/
+theorem reflect_swap (t : Sign) : 2 * t - (t + 1) = t + 2 ∧ 2 * t - (t + 2) = t + 1 := by
+  revert t; decide
 
 /-! ### The tripod: distance and geometric combination -/
 
@@ -420,6 +451,10 @@ theorem fu_comm (a b : ANum) : fu a b = fu b a := by
 theorem fu_assoc (a b c : ANum) : fu (fu a b) c = fu a (fu b c) := by
   cases a <;> cases b <;> cases c <;> simp [fu, add_assoc, mul_assoc]
 
+/-- **No zero divisors**: `a ⊗ b = 0` only if `a = 0` or `b = 0`. -/
+theorem fu_eq_zero_iff {a b : ANum} : fu a b = zero ↔ a = zero ∨ b = zero := by
+  cases a <;> cases b <;> simp [fu]
+
 /-- `+1` is the identity of fusion. -/
 theorem pOne_isIdentity : IsIdentity fu pOne := by
   intro a; cases a <;> simp [fu, pOne]
@@ -475,6 +510,16 @@ theorem fi_fu {a b : ANum} (hb : b ≠ zero) : fi (fu a b) b = a := by
 theorem fi_eq_fu_inv (a b : ANum) : fi a b = fu a (inv b) := by
   cases a <;> cases b <;> simp [fi, fu, inv, sub_eq_add_neg, div_eq_mul_inv]
 
+/-- Diffusion solves the equation: `b ⊗ (a ⊘ b) = a` for `b ≠ 0`. -/
+theorem fu_fi {a b : ANum} (hb : b ≠ zero) : fu b (fi a b) = a := by
+  rw [fi_eq_fu_inv, fu_comm a, ← fu_assoc, fu_inv hb, (pOne_isIdentity a).2]
+
+/-- **Exactly one solution**: for `b ≠ 0`, `b ⊗ x = a` holds exactly when `x = a ⊘ b`. -/
+theorem fu_eq_iff_fi {a b x : ANum} (hb : b ≠ zero) : fu b x = a ↔ x = fi a b := by
+  constructor
+  · rintro rfl; rw [fu_comm, fi_fu hb]
+  · rintro rfl; exact fu_fi hb
+
 /-- **Fusion distributes over combination**: `a ⊗ (b ⊕ c) = (a ⊗ b) ⊕ (a ⊗ c)`, for every `a`, `b`, `c`. -/
 theorem fu_cm (a b c : ANum) : fu a (cm b c) = cm (fu a b) (fu a c) := by
   rcases a with _ | ⟨s, m, hm⟩
@@ -494,6 +539,11 @@ theorem fu_cm (a b c : ANum) : fu a (cm b c) = cm (fu a b) (fu a c) := by
 /-- …on the other side too: `(b ⊕ c) ⊗ a = (b ⊗ a) ⊕ (c ⊗ a)`. -/
 theorem cm_fu (a b c : ANum) : fu (cm b c) a = cm (fu b a) (fu c a) := by
   simp only [fu_comm _ a]; exact fu_cm a b c
+
+/-- **Combination commutes with scaling**: multiplying every magnitude by `t > 0` (fusing with `+t`) multiplies
+the result by `t`. -/
+theorem cm_scale {t : ℝ} (ht : 0 < t) (a b : ANum) :
+    fu (mk 0 t ht) (cm a b) = cm (fu (mk 0 t ht) a) (fu (mk 0 t ht) b) := fu_cm _ a b
 
 /-- Fusing by `a ≠ 0` can be undone: `a⁻¹ ⊗ (a ⊗ z) = z`. -/
 theorem inv_fu_fu {a : ANum} (ha : a ≠ zero) (z : ANum) : fu (inv a) (fu a z) = z := by
@@ -884,14 +934,15 @@ theorem pleconator {p a : ANum} (h1 : fu p a = pOne) (h2 : fu p (inv a) = pOne) 
     simp only [pOne, mk.injEq]
     exact h3
 
-/-- **A size can't become a sign**: every additive map from the real line to the signs `ℤ/N` (three
-signs, nine, twenty-seven, …) is zero, because `x = N · (x/N)` and `N` times any sign is `+`. -/
-theorem no_size_to_sign (N : ℕ) [NeZero N] (f : ℝ →+ ZMod N) : f = 0 := by
+/-- **A size can't become a sign**: every additive map from the real line to a finite group `G` (the signs
+`ℤ/N`: three signs, nine, twenty-seven, …) is zero, because `x = N · (x/N)` with `N = |G|`, and `N` times any
+element of `G` is `0`. -/
+theorem no_size_to_sign {G : Type*} [AddGroup G] [Finite G] (f : ℝ →+ G) : f = 0 := by
   ext x
-  have hN : (N : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne N
-  have h : f x = N • f (x / N) := by
+  have hN : (Nat.card G : ℝ) ≠ 0 := by exact_mod_cast Nat.card_pos.ne'
+  have h : f x = Nat.card G • f (x / Nat.card G) := by
     rw [← map_nsmul, nsmul_eq_mul, mul_div_cancel₀ x hN]
-  rw [AddMonoidHom.zero_apply, h, nsmul_eq_mul, ZMod.natCast_self, zero_mul]
+  rw [AddMonoidHom.zero_apply, h, card_nsmul_eq_zero']
 
 /-- **So powers keep positive numbers positive**: a power map that respects fusion is, through the
 logarithm, an additive map of `ℤ/N × ℝ`; any such map sends the `+` line to itself. With three signs or
@@ -899,7 +950,7 @@ with any finite tower of `η`s, `2 ^ e` is positive for every exponent `e`. -/
 theorem power_keeps_positive (N : ℕ) [NeZero N] (E : ZMod N × ℝ →+ ZMod N × ℝ) (y : ℝ) :
     (E (0, y)).1 = 0 := by
   have h := DFunLike.congr_fun
-    (no_size_to_sign N ((AddMonoidHom.fst _ _).comp (E.comp (AddMonoidHom.inr _ _)))) y
+    (no_size_to_sign ((AddMonoidHom.fst _ _).comp (E.comp (AddMonoidHom.inr _ _)))) y
   simpa using h
 
 /-- **The circle can**: on the circle of turns, a size does become a turn (`π` turns into a half
@@ -1088,6 +1139,10 @@ theorem cube_golden_iff (s : Sign) {m : ℝ} (hm : 0 < m) :
     constructor
     · intro h; exact absurd h h0
     · intro _; norm_num
+
+/-- `0` does not solve `x³ = x ⊕ +1`: the left side is `0`, the right side `+1`. -/
+theorem zero_not_cube_golden : zpow zero 3 ≠ cm zero pOne := by
+  simp [zpow, pOne]
 
 /-- **The plastic number** `ρ ≈ 1.3247`: exactly one size with `ρ³ = ρ + 1`. -/
 theorem plastic_exists_unique : ∃! m : ℝ, 0 < m ∧ m ^ 3 = m + 1 := by

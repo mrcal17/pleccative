@@ -176,7 +176,7 @@ Combination has a purely geometric description, which is the basis of the Onze-H
 #proposition[
   Combination is commutative, and $0$ is its identity. It commutes with scaling: if every magnitude is multiplied by $t > 0$, so is the result. Moreover, $0$ is the only number $e$ such that $a cm e = a$ for even a single nonzero $a$.
 ] <prop-basic>
-#leanfor("cm_comm", "zero_isIdentity", "cm_eq_self", "zero_cm", "cm_zero")
+#leanfor("cm_comm", "zero_isIdentity", "cm_eq_self", "zero_cm", "cm_zero", "cm_scale")
 
 #proof[
   + Commutativity and compatibility with scaling are visible in @def-cm: each case is symmetric in $a$ and $b$, and multiplying both magnitudes by $lambda > 0$ multiplies the result by $lambda$.
@@ -285,7 +285,7 @@ So an addition on the tripod that adds magnitudes along each ray must give up ei
 Brackets never matter on a single ray, where combination is addition of magnitudes. They do not matter on two rays either.
 
 #lemma(name: [One or two rays])[If $a$, $b$ and $c$ lie on at most two rays (or are $0$), then $(a cm b) cm c = a cm (b cm c)$.] <lem-two-rays>
-#leanfor("cm_assoc_same_sign", "cm_assoc_two_rays")
+#leanfor("cm_assoc_same_sign", "cm_assoc_two_rays", "cm_assoc_of_zero")
 
 #proof[
   + Let the rays be those of $sg$ and $tau$. Define $phi$ on ${0} union {(sg, m)} union {(tau, m)}$ by $phi(sg, m) = m$, $phi(tau, m) = -m$ and $phi(0) = 0$. It is a bijection onto $RR$.
@@ -534,7 +534,7 @@ Separation is well defined: by @thm-se the set $a se b$ is never empty and has a
   + If $a se b$ has two elements, they are the two opposites of a single number on the ray of $b$. They have the same magnitude $d(a, b)$, lie on the two rays other than the ray of $b$, and are exchanged by the reflection of the tripod that fixes the ray of $b$.
   + Fusion distributes over separation: $c fu (a se b) = (c fu a) se (c fu b)$ for every $c eq.not 0$.
 ] <prop-se-rules>
-#leanfor("mem_se", "fu_se")
+#leanfor("mem_se", "mem_se_cm", "two_opposites", "se_ncard_two", "size_of_mem_se", "reflect_swap", "fu_se")
 
 #proof[
   + Statement 1 is @def-se.
@@ -629,7 +629,7 @@ The definition is well posed: if $a$ and $b$ are nonzero, then $sg_a + sg_b in Z
 ]
 
 #proposition(name: [Fusion is a commutative monoid])[For all $a, b, c in T$, $a fu b = b fu a$ and $(a fu b) fu c = a fu (b fu c)$. Moreover $0 fu a = 0$ for every $a$, and $a fu b = 0$ only if $a = 0$ or $b = 0$.] <prop-fu-monoid>
-#leanfor("fu_comm", "fu_assoc")
+#leanfor("fu_comm", "fu_assoc", "zero_fu", "fu_eq_zero_iff")
 
 #proof[
   #case[Commutativity][
@@ -678,7 +678,7 @@ Together, these say that the nonzero numbers form an abelian group under fusion,
   $
   that is, $a fi b = a fu b^(-1)$. If $b = 0$, the equation has no solution when $a eq.not 0$ and every $x$ as a solution when $a = 0$, so diffusion by $0$ is undefined.
 ] <thm-fi>
-#leanfor("fi", "fi_fu", "fi_eq_fu_inv")
+#leanfor("fi", "fi_fu", "fu_fi", "fu_eq_iff_fi", "fi_eq_fu_inv", "zero_fu")
 
 #proof[
   Let $b eq.not 0$.
@@ -1468,7 +1468,7 @@ For any other second starting value on the ray of $-$ the balance tips: below $1
 Over the reals, squaring removes the sign, and the golden equation has one root on each side of $0$. On the tripod it is cubing that removes the sign, so the analogous equation is $x^3 = x cm +1$.
 
 #theorem[The equation $x^3 = x cm +1$ has exactly one solution on each ray: the plastic number $rho approx +#num(RHO)$, with $rho^3 = rho + 1$, on the ray of $+$; and $-kappa$ and $|kappa$, where $kappa approx #num(KAP)$ is the real root of $kappa^3 = 1 - kappa$.] <thm-plastic>
-#leanfor("cube_golden_iff", "plastic_exists_unique", "kappa_exists_unique")
+#leanfor("cube_golden_iff", "zero_not_cube_golden", "plastic_exists_unique", "kappa_exists_unique")
 
 This parallels the real case, where $phi^2 = phi + 1$ on the positive side and $abs(psi)^2 = 1 - abs(psi)$ on the negative side. The theorem is the case $N = 3$ of @prop-n-arms below, which gives the proof.
 

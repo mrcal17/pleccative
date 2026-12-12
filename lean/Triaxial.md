@@ -7,11 +7,11 @@ What the Lean file proves about triaxial arithmetic (`paper/triaxial.typ`, and `
 
 ## Certificate
 
-- File: `lean/Triaxial.lean`, SHA-256 `2f5ed4fbe00dd517…`
-- Checked: 2026-12-08 with Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release), Mathlib `0df444a360ea`
-- 135 theorems and 28 definitions; 0 errors, 0 warnings, 0 `sorry`
+- File: `lean/Triaxial.lean`, SHA-256 `213eda4a60dd26fc…`
+- Checked: 2026-12-12 with Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release), Mathlib `0df444a360ea`
+- 144 theorems and 28 definitions; 0 errors, 0 warnings, 0 `sorry`
 - Axioms used: Classical.choice, Quot.sound, propext (Lean's three standard axioms only)
-- Every declaration is cited by the document (153) or used by a proof here (10).
+- Every declaration is cited by the document (162) or used by a proof here (10).
 
 ![Dependency map: every declaration round a circle by section; curves join each one to what its proof uses](Triaxial-map.png)
 
@@ -45,6 +45,7 @@ What the Lean file proves about triaxial arithmetic (`paper/triaxial.typ`, and `
 | `cm_comm` | theorem | Combination is commutative: `a ⊕ b = b ⊕ a`. | Combination; Fusion |
 | `cm_assoc_same_sign` | theorem | Three numbers on one ray: brackets don't matter. | Combination |
 | `cm_not_assoc` | theorem | **Brackets matter** in general: `(+1 ⊕ \|1) ⊕ −1 = −1` but `+1 ⊕ (\|1 ⊕ −1) = +1`. | Combination; Fusion |
+| `cm_assoc_of_zero` | theorem | Brackets don't matter when one of the three numbers is `0`. | Combination |
 | `cm_mk_mk_eq_zero` | theorem | When two nonzero numbers combine to `0`: different signs, equal sizes. | _helper_ |
 | `cm_mk_mk_eq_mk` | theorem | When two nonzero numbers combine to a given nonzero number: the three lines of the definition. | _helper_ |
 | `se` | def | **Separation**: `a ⊖ b` is the set of every `x` with `b ⊕ x = a`. | Separation |
@@ -54,7 +55,7 @@ What the Lean file proves about triaxial arithmetic (`paper/triaxial.typ`, and `
 | `sign_add_two_ne` | theorem | `t ≠ t + 2`. | _helper_ |
 | `sign_add_one_ne_add_two` | theorem | `t + 1 ≠ t + 2`: the two other signs are different. | _helper_ |
 | `se_zero_right` | theorem | Separation, `b = 0`: `a ⊖ 0 = {a}`. | Separation |
-| `se_zero_left` | theorem | Separation, **`a = 0`, `b ≠ 0`** (the case missing from the Typst): the two *opposites* of `b`, the numbers of the same size on the two other rays. | Separation |
+| `se_zero_left` | theorem | Separation, **`a = 0`, `b ≠ 0`** (a case the original document left out): the two *opposites* of `b`, the numbers of the same size on the two other rays. | Separation |
 | `two_opposites` | theorem | **Every nonzero number has exactly two opposites.** | Combination; Separation |
 | `se_diff` | theorem | Separation, different signs: one answer, on `a`'s ray, of size `m_a + m_b`. | Separation |
 | `se_same_gt` | theorem | Separation, same sign, `m_a > m_b`: one answer, `(σ, m_a − m_b)`. | Separation |
@@ -62,6 +63,9 @@ What the Lean file proves about triaxial arithmetic (`paper/triaxial.typ`, and `
 | `se_same_lt` | theorem | Separation, **same sign, `m_a < m_b`: two answers**, on the two other rays, of size `m_b − m_a`. | Separation |
 | `se_nonempty` | theorem | **Separation always has an answer.** | Separation; Fusion |
 | `se_ncard_le_two` | theorem | **…and never more than two.** | Separation; Fusion |
+| `mem_se_cm` | theorem | **Separation undoes combination up to a choice**: `a ∈ (a ⊕ b) ⊖ b`. | Separation |
+| `se_ncard_two` | theorem | **Two answers**: if `a ⊖ b` has two elements, then `b ≠ 0` and they are the numbers of one size on the two rays other than the ray of `b`. | Separation |
+| `reflect_swap` | theorem | The reflection of the tripod that fixes the ray of `t`, `σ ↦ 2t − σ`, exchanges the two other rays. | Separation |
 | `size` | def | The size `\|x\|` of a number (`0` for `0`). | Numbers on the tripod |
 | `tdist` | def | **Distance along the tripod**: same ray, the gap; different rays, the path through `0`. | Numbers on the tripod |
 | `half` | def | Halve a number's size: the point halfway between it and `0`. | Combination |
@@ -86,6 +90,7 @@ What the Lean file proves about triaxial arithmetic (`paper/triaxial.typ`, and `
 | `zero_fu` | theorem | `0 ⊗ a = 0`. | Fusion |
 | `fu_comm` | theorem | Fusion is commutative. | Fusion |
 | `fu_assoc` | theorem | Fusion is associative. | Fusion |
+| `fu_eq_zero_iff` | theorem | **No zero divisors**: `a ⊗ b = 0` only if `a = 0` or `b = 0`. | Fusion |
 | `pOne_isIdentity` | theorem | `+1` is the identity of fusion. | Fusion |
 | `fu_identity_unique` | theorem | **`+1` is the only identity of fusion, even one-sided**: if `a ⊗ e = a` for every `a`, then `e = +1`. Take `a = +1`: `e ≠ 0` since `+1 ⊗ 0 = 0`, and `+1 ⊗ e = (0 + sg e, 1 · m e) = +1` forces sign `0`, size `1`. No commutativity is needed (the left-sided version is the same with `e ⊗ +1`). | Fusion |
 | `inv` | def | The inverse of a nonzero number: turn back, undo the size. | Fusion |
@@ -94,10 +99,13 @@ What the Lean file proves about triaxial arithmetic (`paper/triaxial.typ`, and `
 | `fi` | def | **Diffusion**: signs subtract, magnitudes divide. (Meaningful for `b ≠ 0`; dividing by `0` gives `0`.) | Fusion |
 | `fi_fu` | theorem | Diffusion undoes fusion: `(a ⊗ b) ⊘ b = a` for `b ≠ 0`. | Fusion |
 | `fi_eq_fu_inv` | theorem | Diffusion is fusing by the inverse: `a ⊘ b = a ⊗ b⁻¹`. | Fusion |
+| `fu_fi` | theorem | Diffusion solves the equation: `b ⊗ (a ⊘ b) = a` for `b ≠ 0`. | Fusion |
+| `fu_eq_iff_fi` | theorem | **Exactly one solution**: for `b ≠ 0`, `b ⊗ x = a` holds exactly when `x = a ⊘ b`. | Fusion |
 | `fu_cm` | theorem | **Fusion distributes over combination**: `a ⊗ (b ⊕ c) = (a ⊗ b) ⊕ (a ⊗ c)`, for every `a`, `b`, `c`. | Fusion |
 | `cm_fu` | theorem | …on the other side too: `(b ⊕ c) ⊗ a = (b ⊗ a) ⊕ (c ⊗ a)`. | Fusion |
+| `cm_scale` | theorem | **Combination commutes with scaling**: multiplying every magnitude by `t > 0` (fusing with `+t`) multiplies the result by `t`. | Combination |
 | `inv_fu_fu` | theorem | Fusing by `a ≠ 0` can be undone: `a⁻¹ ⊗ (a ⊗ z) = z`. | Fusion |
-| `fu_se` | theorem | **Fusion distributes over separation**, as sets: fusing every answer of `b ⊖ c` by `a ≠ 0` gives exactly the answers of `(a ⊗ b) ⊖ (a ⊗ c)`. | Fusion |
+| `fu_se` | theorem | **Fusion distributes over separation**, as sets: fusing every answer of `b ⊖ c` by `a ≠ 0` gives exactly the answers of `(a ⊗ b) ⊖ (a ⊗ c)`. | Separation; Fusion |
 | `fi_cm` | theorem | **Diffusion distributes on the right**: `(a ⊕ b) ⊘ c = (a ⊘ c) ⊕ (b ⊘ c)`. | Fusion |
 | `fi_not_left_distrib` | theorem | **…but not on the left**: `+1 ⊘ (+1 ⊕ +1) = +½`, while `(+1 ⊘ +1) ⊕ (+1 ⊘ +1) = +2`. | Fusion |
 
@@ -172,7 +180,7 @@ What the Lean file proves about triaxial arithmetic (`paper/triaxial.typ`, and `
 | `cm_hom_trivial` | theorem | **Combination has no shadow in any group.** If `f` turns combination into a group's operation, then `f` sends every number to the identity. | There is no exponential function |
 | `no_exponential` | theorem | **No exponential turns combination into fusion**: if `E` never gives `0` and `E (a ⊕ b) = E a ⊗ E b`, then `E` is the constant `+1`. (Take logarithms and use `cm_hom_trivial`.) | Powers, roots and logarithms; There is no exponential function |
 | `pleconator` | theorem | **Pleconators exist only for `+1`.** If `p ⊗ a = +1` and `p ⊗ a⁻¹ = +1`, then `a = +1`. | Fusion |
-| `no_size_to_sign` | theorem | **A size can't become a sign**: every additive map from the real line to the signs `ℤ/N` (three signs, nine, twenty-seven, …) is zero, because `x = N · (x/N)` and `N` times any sign is `+`. | Powers, roots and logarithms; Planar: Euler, pi and the nonagon |
+| `no_size_to_sign` | theorem | **A size can't become a sign**: every additive map from the real line to a finite group `G` (the signs `ℤ/N`: three signs, nine, twenty-seven, …) is zero, because `x = N · (x/N)` with `N = \|G\|`, and `N` times any element of `G` is `0`. | Powers, roots and logarithms; Planar: Euler, pi and the nonagon |
 | `power_keeps_positive` | theorem | **So powers keep positive numbers positive**: a power map that respects fusion is, through the logarithm, an additive map of `ℤ/N × ℝ`; any such map sends the `+` line to itself. With three signs or with any finite tower of `η`s, `2 ^ e` is positive for every exponent `e`. | Powers, roots and logarithms; Planar: Euler, pi and the nonagon |
 | `circle_turns` | theorem | **The circle can**: on the circle of turns, a size does become a turn (`π` turns into a half turn, not `0`). This is the map behind `e^{iθ}`, and the first place `π` is needed. | Planar: Euler, pi and the nonagon |
 
@@ -209,6 +217,7 @@ What the Lean file proves about triaxial arithmetic (`paper/triaxial.typ`, and `
 | `gold_fu_psi` | theorem | **… and fuse with `φ` to an opposite of `+1`** (`φ ⊗ ψ = −1` or `\|1`). | The golden and plastic numbers |
 | `psi_not_golden` | theorem | **Neither `ψ` solves the golden equation**: the conjugate leaves it. | The golden and plastic numbers |
 | `cube_golden_iff` | theorem | **The cube golden equation has a root on every ray**: `x³ = x ⊕ +1` exactly when `m³ = m + 1` on `+` (the plastic number) or `m³ = 1 − m` on `−` and `\|`. | The golden and plastic numbers |
+| `zero_not_cube_golden` | theorem | `0` does not solve `x³ = x ⊕ +1`: the left side is `0`, the right side `+1`. | The golden and plastic numbers |
 | `plastic_exists_unique` | theorem | **The plastic number** `ρ ≈ 1.3247`: exactly one size with `ρ³ = ρ + 1`. | The golden and plastic numbers |
 | `kappa_exists_unique` | theorem | **Its partner** `κ ≈ 0.6823`: exactly one size with `κ³ = 1 − κ`, sitting on `−` and on `\|`. | The golden and plastic numbers |
 | `geom_of_root` | theorem | **Roots make sequences** (by distributivity): if `x ^ k = x ⊕ +1`, the powers of `x` obey `x ^ (n + k) = x ^ (n + 1) ⊕ x ^ n`. With `k = 2`, `φ` gives Fibonacci; with `k = 3`, each of the three roots gives Padovan. | The golden and plastic numbers |
