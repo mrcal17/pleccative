@@ -39,7 +39,11 @@ def tracked_text_files():
                              capture_output=True, text=True, encoding="utf8", check=True).stdout.split("\n")
         files = [f for f in out if f]
     except Exception:
-        files = [rel(p) for p in glob.glob(os.path.join(ROOT, "**", "*"), recursive=True)]
+        skip = {".git", ".lake", "node_modules", "dist", ".astro", "__pycache__"}
+        files = []
+        for d, dirs, names in os.walk(ROOT):
+            dirs[:] = [x for x in dirs if x not in skip]
+            files += [rel(os.path.join(d, n)) for n in names]
     exts = (".md", ".tex", ".typ", ".astro", ".js", ".mjs", ".py", ".lean", ".toml", ".yml", ".json")
     return [f for f in files if f.endswith(exts) and os.path.isfile(os.path.join(ROOT, f))]
 

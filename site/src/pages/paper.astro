@@ -5,13 +5,13 @@ import links from '../data/links.json';   // data/links.toml
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 // The certificate of the Lean check (tools/triaxial_cert.py), read at build time.
-const certPath = join(process.cwd(), '..', 'lean', 'Triaxial.cert.json');
+const certPath = join(process.cwd(), '..', 'paper', 'cert', 'Triaxial.cert.json');
 const cert = existsSync(certPath) ? JSON.parse(readFileSync(certPath, 'utf8')) : null;
 const repo = links.github?.url ?? 'https://github.com/sub-surface/pleccative';
 const blob = (p: string) => `${repo}/blob/main/${p}`;
 const parts = [
-  ['I', 'The triaxial numbers', ['Numbers on the tripod', 'Combination', 'Separation', 'Fusion and diffusion', 'Powers, roots and logarithms', 'Two obstructions']],
-  ['II', 'Further out', ['Nine signs and the Prüfer group', 'The golden and plastic numbers', 'The flat exponential', 'Sign tables']],
+  ['I', 'The triaxial numbers', ['Numbers on the tripod', 'Combination', 'Separation', 'Fusion', 'Powers, roots and logarithms', 'There is no exponential function']],
+  ['II', 'Further out', ['Nine signs and the Prüfer group', 'The golden and plastic numbers', 'The flat exponential', 'Sign tables', 'Equations over T: what is known', 'Conjectures about T']],
   ['III', 'Other magnitudes', ['Halves and thirds: dyadics, surreal magnitudes, three-player games']],
 ];
 const results = [
