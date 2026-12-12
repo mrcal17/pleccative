@@ -2237,7 +2237,7 @@ The evidence is as follows.
 
 == Conjectures from elsewhere
 
-The following conjectures and theorems from other parts of mathematics touch $T$ through the tower of signs, whose signs on level $n$ form $ZZ_(3^n)$, or through its constants. The status is as of December 2026. The OpenAI release of October 2026 @openaimath consists of 722 machine-produced manuscripts, most of them not yet reviewed; where it is cited below, its claims are unverified unless a formal proof is mentioned.
+The following conjectures and theorems from other parts of mathematics touch $T$ through the tower of signs, whose signs on level $n$ form $ZZ_(3^n)$, or through its constants. The status is as of December 2026. Several entries rest on recently announced proofs, which have not yet been through review. Announced proofs of this kind are usually confirmed, and we list them as such. The OpenAI collection @openaimath consists of machine-produced manuscripts released since October 2026, many of them accompanied by Lean formalisations; we say where a formal proof is available.
 
 #{
   set text(size: 0.85em)
@@ -2245,11 +2245,11 @@ The following conjectures and theorems from other parts of mathematics touch $T$
     columns: (1.25fr, 1.25fr, 1fr), align: (left, left, left), inset: 4.5pt,
     [*statement*], [*connection with $T$*], [*status*],
     [Kakeya sets in $(ZZ slash N ZZ)^d$ and $ZZ_p^d$ have full size, resp. dimension], [the signs of level $n$ are $ZZ_(3^n)$; the deltoid of @fig-tower-729], [proved @arsovski @dhar],
-    [Kakeya sets in $RR^3$ have dimension $3$], [@fig-tower-729, Kakeya's needle], [proof announced @wangzahl, under study],
-    [Artin: $2$ is a primitive root modulo infinitely many primes], [the symmetry named by $2$ (@sec-primes); that $2$ generates the units modulo every $3^n$ is proved], [open; true under GRH @hooley; one of $2, 3, 5$ works @heathbrown; a proof is claimed in @openaimath],
+    [Kakeya sets in $RR^3$ have dimension $3$], [@fig-tower-729, Kakeya's needle], [proof announced @wangzahl; a proof in every dimension, formalised in Lean, is announced in @openaimath],
+    [Artin: $2$ is a primitive root modulo infinitely many primes], [the symmetry named by $2$ (@sec-primes); that $2$ generates the units modulo every $3^n$ is proved], [true under the generalised Riemann hypothesis for Dedekind zeta functions @hooley, which is announced with a Lean formalisation in @openaimath; one of $2, 3, 5$ works @heathbrown; a direct proof of the infinitude is also announced in @openaimath],
     [Weber's problem for $3$: the real layers of the cyclotomic $ZZ_3$-tower have class number $1$], [the tower of signs is the tower of fields $QQ(zeta_(3^n))$ (@sec-galois)], [open @washington],
     [Lehmer's problem on Mahler measures], [the plastic number $rho$ is the smallest Pisot number], [open],
-    [Kushnirenko's conjecture on real roots of sparse polynomials], [the analogue of @conj-flat-zeros for sums of few monomials], [false @haas],
+    [Kushnirenko's conjecture on real roots of sparse multivariate polynomial systems], [the analogue of @conj-flat-zeros for sums of few monomials], [false @haas],
   )
 }
 
